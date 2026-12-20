@@ -8,10 +8,69 @@ main{display:grid;grid-template-columns:258px 1fr;gap:34px;padding:30px 0}aside,
 #details{max-height:85vh;overflow:auto}#details a{font-size:14px}#details summary{cursor:pointer}
 .dark{color-scheme:dark}.dark body{background:#0d101b;color:#eff0fa}.dark :is(.row,select,#topic,dialog,.search){background:#191d2d;border-color:#33394f;color:#eff0fa}.dark .search{background:#20253b;border:1px solid #494d6e}.dark .search input{color:white}.dark input::placeholder{color:#abb2cb}.dark :is(kbd,#quick button){background:#292845;border-color:#434064;color:#cbc2ff}.dark :is(.muted,h3,.meta,.count,.save){color:#abb4ce}.dark :is(aside button,.info p){color:#c7cde1}.dark :is(.tag,button:hover,button.active){background:#342e5a;color:#d2c9ff}.dark :is(a:hover,.reset,dialog a){color:#b6a8ff}.dark .symbol{background:color-mix(in srgb,var(--fg) 25%,#14192a);color:color-mix(in srgb,var(--fg) 45%,white)}.dark hr{border-color:#353a50}.dark .row:hover{border-color:#7166ab}.dark #quick button:is(:hover,.active){background:#6550c7;color:white}
 @media(max-width:620px){nav{gap:5px}nav button{padding:7px}#theme{padding:7px}#status{order:4;width:100%}nav{height:85px;flex-wrap:wrap;padding:9px 0}.logo svg{width:25px}.logo{gap:4px!important}#quick button{padding:6px 9px}}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+.hero-actions a {
+  min-height: 44px;
+  padding: 0 13px;
+  border: 1px solid #5e587e;
+  border-radius: 9px;
+  background: #1d1c35;
+  color: #eeedff;
+  font-size: 13px;
+}
+.hero-actions a:hover { background: #2c2749; color: #fff; }
+.hero-actions a:focus-visible { outline: 2px solid #c8bbff; outline-offset: 3px; }
+.hero-actions svg { color: inherit; }
+.hero-actions .star-project {
+  background: #302534;
+  border-color: #9f7648;
+  color: #ffe2a1;
+}
+.hero-actions .star-project:hover { background: #47313a; color: #fff0c5; }
+.star-mark { position: relative; display: grid; place-items: center; color: #ffcb68; }
+.star-mark svg { width: 18px; fill: currentColor; }
+@media (prefers-reduced-motion: no-preference) {
+  .star-mark { animation: star-pop 750ms 550ms both; }
+  .star-mark::after {
+    content: '';
+    position: absolute;
+    top: calc(50% - 1px);
+    left: calc(50% - 1px);
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    box-shadow: 0 -13px #ffcb68, 12px -7px #f6aacb, 13px 6px #ffcb68,
+      0 13px #c8bbff, -12px 6px #ffcb68, -12px -7px #c8bbff;
+    animation: star-sparkle 750ms 550ms both;
+    pointer-events: none;
+  }
+  .star-mark svg { transition: transform 180ms ease-out; }
+  .star-project:is(:hover, :focus-visible) .star-mark svg { transform: rotate(-12deg) scale(1.15); }
+}
+@keyframes star-pop {
+  0%, 100% { transform: none; }
+  24% { transform: rotate(-18deg) scale(.83); }
+  49% { transform: rotate(9deg) scale(1.24); }
+  73% { transform: rotate(-5deg) scale(1.08); }
+}
+@keyframes star-sparkle {
+  0%, 30% { opacity: 0; transform: scale(.45); }
+  48% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.35); }
+}
 </style>
 <header><canvas id=mesh></canvas><nav><b class=logo><i data-icon=layers></i>red</b><div class=grow></div><span id=status>Loading index</span><button id=theme aria-label="Change theme"></button><button id=sources>Sources</button><button id=sync><i data-icon=refresh></i>Refresh</button></nav>
 <div class=hero><h1>Reverse engineering directory</h1><p id=summary>Explore projects, tools and learning resources from six GitHub collections.</p>
-<label class=search><i data-icon=search></i><input type=search id=query placeholder="Search tools, topics, languages or repositories…" aria-label="Search directory"><kbd>/</kbd></label></div></header>
+<label class=search><i data-icon=search></i><input type=search id=query placeholder="Search tools, topics, languages or repositories…" aria-label="Search directory"><kbd>/</kbd></label>
+<div class=hero-actions>
+  <a class=star-project href="https://github.com/stefanwuthrich/red" target=_blank rel=noopener><span class=star-mark aria-hidden=true><i data-icon=star></i></span>Star on GitHub</a>
+  <a href="https://x.com/golangch" target=_blank rel=noopener>Follow @golangch on X<i data-icon=arrow></i></a>
+</div></div></header>
 <main><aside id=side><button id=all><i data-icon=grid></i>All resources<span id=total></span></button><button id=saved><i data-icon=bookmark></i>Saved<span id=num></span></button><hr>
 <div class=flex><h2 class=grow>Filters</h2><button class=reset id=clear>Reset all</button></div>
 <h3>SOURCE</h3><select aria-label=Source id=source><option value=0>Both collections</option><option value=1>alexgaoth · Projects</option><option value=2>morluto · Guide</option></select>
