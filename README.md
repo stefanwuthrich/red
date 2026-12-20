@@ -2,13 +2,13 @@
 
 [**Open the live directory**](https://stefanwuthrich.github.io/red/)
 
-**red** brings six GitHub collections into one searchable directory. Download [index.html](./index.html) and open it in a browser. No installation, build step or API key is required.
+**red** brings nine GitHub collections into one searchable directory. Download [index.html](./index.html) and open it in a browser. No installation, build step or API key is required.
 
-Press `/` to search. Use **Filters** to find a topic, narrow results by collection or language, or hide archived projects. Your active filters appear above the results, where you can remove them individually. Sort by stars, last push or name. The theme follows your device until you use the sun or moon button. Your theme choice and bookmarks stay in the current browser.
+Press `/` to search. Use **Filters** to find a topic, narrow results by collection or language, or hide archived projects. Your active filters appear above the results, where you can remove them individually. Sort by stars, recent updates or name. The theme follows your device until you use the sun or moon button. Your theme choice and bookmarks stay in the current browser.
 
 ## Data
 
-The embedded snapshot contains 18,987 distinct links across 69 topics. The directory hides repositories whose latest recorded push was more than six calendar months ago. Entries without a recorded push date remain visible. On startup and when you click **Refresh**, the browser requests the latest data directly from GitHub. Open **Sources** to check each feed. If a request fails, the current data stays available.
+The embedded snapshot works offline. The directory hides repositories whose latest recorded push or commit was more than six calendar months ago. Entries without a recorded update date remain visible. On startup and when you click **Refresh**, the browser requests the latest data directly from GitHub. Open **Sources** to check each feed. If a request fails, the current data stays available.
 
 - [alexgaoth/awesome-reverse-engineered](https://github.com/alexgaoth/awesome-reverse-engineered) provides project metadata from `data/entries.json`.
 - [morluto/awesome-reverse-engineering](https://github.com/morluto/awesome-reverse-engineering) provides curated resources from its README.
@@ -16,6 +16,9 @@ The embedded snapshot contains 18,987 distinct links across 69 topics. The direc
 - [a-barzanti/ai-rebuilds](https://github.com/a-barzanti/ai-rebuilds) covers AI-assisted rebuilds and the ArtCraft suite.
 - [reacher-z/Awesome-REA](https://github.com/reacher-z/Awesome-REA) supplies the website, app and game case studies.
 - [no7z/awesome-rebuilt-games](https://github.com/no7z/awesome-rebuilt-games) distinguishes browser games from downloadable or buildable projects. Some require original game files.
+- [SubmitGame/awesome-decomp-games](https://github.com/SubmitGame/awesome-decomp-games) contributes game decompilations, recompilations, and ports, with last-commit dates where available. Its list data is [CC0](https://github.com/SubmitGame/awesome-decomp-games/blob/main/LICENSE).
+- [radek-sprta/awesome-game-remakes](https://github.com/radek-sprta/awesome-game-remakes) contributes project names and links grouped by genre. Its list data is [CC BY-SA 4.0](https://github.com/radek-sprta/awesome-game-remakes/blob/main/LICENSE).
+- [HaozheH3/awesome-rea-games](https://github.com/HaozheH3/awesome-rea-games) contributes GitHub repository links grouped by game.
 
 ## Attribution
 
