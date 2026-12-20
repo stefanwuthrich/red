@@ -192,7 +192,10 @@ function combine(sets){
  let terms=[x.name,x.url,x.desc,x.category,x.subcategory,x.lang,x.topics?.join(' '),feeds[i][1],feeds[i][0]].join(' ').toLowerCase()
  if(p){p.source|=source;p.cats=[...new Set([...p.cats,x.category])];p.hay+=' '+terms
  if(i===1||i===3||!p.desc)p.desc=x.desc
- p.stars??=x.stars;p.pushed||=x.pushed;continue}
+ p.stars??=x.stars
+ const push=Date.parse(x.pushed),previousPush=Date.parse(p.pushed)
+ if(Number.isFinite(push)&&(!Number.isFinite(previousPush)||push>previousPush))p.pushed=x.pushed
+ continue}
  map.set(key,{...x,key,source,cats:[x.category],hay:terms})
  }})
  return [...map.values()]
@@ -211,8 +214,17 @@ draw();window.onresize=draw
 let rows=[],saved=new Set(),only=false,cat='',limit=30,data,md,states=['Snapshot','Snapshot']
 try{saved=new Set(JSON.parse(localStorage.reindex||'[]'))}catch{}
 let sets;states=feeds.map(()=>"Snapshot")
+function activityCutoff(now=new Date()){
+ const year=now.getUTCFullYear(),month=now.getUTCMonth()-6
+ const daysInMonth=new Date(Date.UTC(year,month+1,0)).getUTCDate()
+ return Date.UTC(year,month,Math.min(now.getUTCDate(),daysInMonth))
+}
 function index(){
- rows=combine(sets)
+ const cutoff=activityCutoff()
+ rows=combine(sets).filter(row=>{
+  const lastPush=Date.parse(row.pushed)
+  return !Number.isFinite(lastPush)||lastPush>=cutoff
+ })
  let langs=[...new Set(rows.map(x=>x.lang).filter(Boolean))].sort(),old=$('lang').value
  $('lang').innerHTML='<option value="">All languages</option>'+langs.map(l=>'<option>'+esc(l)+'</option>').join('')
  if(langs.includes(old))$('lang').value=old

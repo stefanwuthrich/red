@@ -8,7 +8,7 @@ Press `/` to search. Filter by topic, language or collection, hide archived proj
 
 ## Data
 
-The embedded snapshot contains 18,987 distinct links across 69 topics. On startup and when you click **Refresh**, the browser requests the latest data directly from GitHub. Open **Sources** to check each feed. If a request fails, the current data stays available.
+The embedded snapshot contains 18,987 distinct links across 69 topics. The directory hides repositories whose latest recorded push was more than six calendar months ago. Entries without a recorded push date remain visible. On startup and when you click **Refresh**, the browser requests the latest data directly from GitHub. Open **Sources** to check each feed. If a request fails, the current data stays available.
 
 - [alexgaoth/awesome-reverse-engineered](https://github.com/alexgaoth/awesome-reverse-engineered) provides project metadata from `data/entries.json`.
 - [morluto/awesome-reverse-engineering](https://github.com/morluto/awesome-reverse-engineering) provides curated resources from its README.
