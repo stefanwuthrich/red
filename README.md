@@ -4,7 +4,7 @@
 
 **red** brings six GitHub collections into one searchable directory. Download [index.html](./index.html) and open it in a browser. No installation, build step or API key is required.
 
-Press `/` to search. Filter by topic, language or collection, hide archived projects, and sort by stars, last push or name. Use the quick filters for ArtCraft, browser games, websites, apps and game projects. The theme follows your device until you use the sun or moon button. Your theme choice and bookmarks stay in the current browser.
+Press `/` to search. Use **Filters** to find a topic, narrow results by collection or language, or hide archived projects. Your active filters appear above the results, where you can remove them individually. Sort by stars, last push or name. The theme follows your device until you use the sun or moon button. Your theme choice and bookmarks stay in the current browser.
 
 ## Data
 
