@@ -1,7 +1,8 @@
-# RED · Reverse Engineering Directory
+# red · Reverse Engineering Directory
 
 [**Open the live directory**](https://stefanwuthrich.github.io/red/)
-Reindex brings two GitHub collections into one searchable directory. Download [index.html](./index.html) and open it in a browser. No installation, build step or API key is required.
+
+**red** brings two GitHub collections into one searchable directory. Download [index.html](./index.html) and open it in a browser. No installation, build step or API key is required.
 
 Press `/` to search. Filter by topic, language or collection, hide archived projects, and sort by stars, last push or name. Bookmarks stay in the current browser.
 
